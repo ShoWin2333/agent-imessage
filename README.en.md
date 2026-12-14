@@ -2,7 +2,7 @@
 
 **The default `main` branch now contains the DSH channel plugin. The old standalone macOS App is preserved in `archive/standalone-macos-main-20261104`.**
 
-A DeepSeek Harness plugin for iMessage, Telegram, Weixin iLink and QQ Bot. This version supports DSH `>=0.2.3-alpha.2 <0.3.0` (Cordis `4.2.0-alpha.1`), with development dependencies matching `0.2.3-alpha.2`.
+A DeepSeek Harness plugin for iMessage, Telegram, Weixin iLink and QQ Bot. This version supports DSH `>=0.2.3-alpha.2 <0.4.0` (Cordis `4.2.0-alpha.1`), with development dependencies matching `0.2.3-alpha.2`.
 
 DSH owns agents, models, tools, permissions, inboxes, cancellation and durable session logs. This plugin owns verified channel bindings, provider-message deduplication and reply delivery. It exposes the Cordis `name / inject / apply` entry point, with no standalone application, backend bridge, desktop shell, service installer or executable CLI.
 
@@ -12,9 +12,9 @@ One read-only Agent tool, `channel_status`, reports each configured channel's en
 
 ## Install
 
-This version is **`1.1.3`**. `1.1.3` follows DSH `0.2.3` / Cordis `4.2.0-alpha.1`: since Cordis 4.0.0-rc.12, `ctx.root` is replaced by `ctx[Context.root]`, and the old form made every channel binding throw `cannot get property "root" without inject` at startup and stay in `activation-failed`; this release reads the symbol instead, widens `engines.dsh` to `>=0.2.3-alpha.2 <0.3.0` and moves runtime peers to `^0.2.3-alpha.2`. Plugin behavior, configuration, storage domains and row IDs are unchanged. `1.1.2` remains the build for DSH `<0.2.3`.
+This version is **`1.1.4`**. `1.1.4` fixes the plugin not loading at all on DSH `0.3.0-rc.1`: the public `foldRequestHeader` helper moved to `@deepseek-ai/dsh-session-store` in `0.2.3-alpha.3` and was removed from the `0.3.0` line, so the old named import made `lib/types/plugin/native.js` fail at link time and neither row started. This release reads `header.config` from the last `request/header` event instead — the event payload is identical in both hosts, so the source type-checks against `0.2.3-alpha.2` and `0.3.0-rc.1` alike — and widens `engines.dsh` to `>=0.2.3-alpha.2 <0.4.0`. Plugin behavior, configuration, storage domains and row IDs are unchanged. `1.1.3` remains the build for the DSH `0.2.3` series.
 
-This version supports DSH `>=0.2.3-alpha.2 <0.3.0`, so a host upgrade to `0.2.3` no longer waits on a pinned plugin release. The iMessage channel additionally requires macOS with Messages; Telegram, Weixin iLink and QQ Bot are cross-platform.
+This version supports DSH `>=0.2.3-alpha.2 <0.4.0`, so a host upgrade to `0.2.3` or `0.3.0` no longer waits on a pinned plugin release. The iMessage channel additionally requires macOS with Messages; Telegram, Weixin iLink and QQ Bot are cross-platform.
 
 The npm package is `@showin2333/dsh-plugin-channels`. Installing it mounts two Cordis rows as a bundle (`dsh-channels` and the project grouping); the browser panel is discovered from `dsh.client`.
 
