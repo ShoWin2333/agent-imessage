@@ -14,19 +14,19 @@ DSH 负责 Agent、模型、工具、权限、执行队列、取消和会话日�
 
 本版支持 DSH `0.2.3-alpha.2 || 0.3.0-rc.1`；其他宿主版本需单独验证。iMessage 通道额外要求 macOS 与本机 Messages；Telegram、微信 iLink、QQ Bot 跨平台。
 
-npm 包：`@showin2333/dsh-plugin-channels`。安装后以 bundle 形式挂载两条 Cordis 行（`dsh-channels` 与项目分组），浏览器面板由 `dsh.client` 自动发现。
+插件标识：`@showin2333/dsh-plugin-channels`。安装后以 bundle 形式挂载两条 Cordis 行（`dsh-channels` 与项目分组），浏览器面板由 `dsh.client` 自动发现。
 
 原 npm 名称 `@showin2333/dsh-channels` 已迁至此名称。升级保留设置行 ID、渠道绑定与会话记录；先停止旧包，再切换依赖和模块引用，勿同时加载两个包。详见迁移指南。
 
-本版 `1.1.2` 修正 DSH 兼容范围，发布后可直接安装 `@1.1.2`；npm 上当前最新稳定版为 `1.1.1`，市场索引更新前，市场入口可能仍显示旧版，建议用下面的命令直接安装。
+从 1.1.4 起只通过 GitHub 提供新版。旧 npm 版本保留，不再更新。安装预构建的版本标签，不要装源码主分支。
 
-- **直接安装**：DSH → 插件 → 安装，输入 `@showin2333/dsh-plugin-channels@1.1.1`。
+- **直接安装**：DSH → 插件 → 安装，输入 `git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.4`。
 - **市场安装**：先启用 `@deepseek-ai/dsh-experimental-plugin-market-bundle`，在 插件 → 发现 → 添加索引源 填入下方地址，再从卡片安装。
 - **本地开发**：`pnpm install && npm run build`，在 profile 的 `dependencies` 中以 `link:` 指向本仓库。
 
 索引地址：`https://cdn.jsdelivr.net/gh/ShoWin2333/agent-imessage@main/market/index.json`
 
-安装后不会自动连接任何渠道：先按「Desktop 管理面板」配置 workspace、权限预设和凭据引用，再显式启用绑定。升级需要先卸载再安装，DSH 目前没有原地更新动作。
+安装后不会自动连接任何渠道：先按「Desktop 管理面板」配置 workspace、权限预设和凭据引用，再显式启用绑定。升级时使用同一 profile 安装新版 GitHub 标签，不要改插件标识或清除已有绑定。
 
 QQ Bot 在独立干净基线上按腾讯官方 DSH 插件重做，含扫码、所有者私聊、媒体、流式和原生会话命令，审批沿用现有机制。详见[官方功能对照、差异与联调事项](docs/qqbot.md)。该能力包含于 `1.1.0`。扫码绑定依赖可选包 `@tencent-connect/qqbot-connector`（默认仍会安装，允许安装失败）；安装时取不到它，面板里仍可手动填写 AppSecret。
 

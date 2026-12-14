@@ -16,19 +16,19 @@ This version is **`1.1.4`**. `1.1.4` fixes the plugin not loading at all on DSH 
 
 This version supports DSH `0.2.3-alpha.2 || 0.3.0-rc.1`. Other DSH releases require separate validation. The iMessage channel additionally requires macOS with Messages; Telegram, Weixin iLink and QQ Bot are cross-platform.
 
-The npm package is `@showin2333/dsh-plugin-channels`. Installing it mounts two Cordis rows as a bundle (`dsh-channels` and the project grouping); the browser panel is discovered from `dsh.client`.
+The bundle ID is `@showin2333/dsh-plugin-channels`. Installing it mounts two Cordis rows as a bundle (`dsh-channels` and the project grouping); the browser panel is discovered from `dsh.client`.
 
 This package replaces `@showin2333/dsh-channels`. Keep existing row IDs, channel bindings and session records when switching. Stop the old bundle before replacing dependency/module references; do not load both names together. See the migration guide.
 
-`1.1.2` fixes the DSH compatibility range and can be installed as `@1.1.2` once published; the latest stable version published on npm is `1.1.1`, and until the market index is updated the market entry may still offer the older build, so install directly with the command below.
+Starting with 1.1.4, new builds are distributed through GitHub only. Existing npm versions remain available but will not be updated. Install the prebuilt version tag, not the source branch.
 
-- **Direct install**: DSH → Plugins → Install, then enter `@showin2333/dsh-plugin-channels@1.1.1`.
+- **Direct install**: DSH → Plugins → Install, then enter `git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.4`.
 - **Market install**: enable `@deepseek-ai/dsh-experimental-plugin-market-bundle`, then Plugins → Discover → Add index source with the URL below.
 - **Local development**: `pnpm install && npm run build`, then point the profile dependency at this checkout with `link:`.
 
 Market index: `https://cdn.jsdelivr.net/gh/ShoWin2333/agent-imessage@main/market/index.json`
 
-Nothing connects until you configure a workspace, permission preset and credential reference in **Settings → Messaging Channels** and enable the binding. Upgrading means uninstall followed by install; DSH has no in-place update action yet.
+Nothing connects until you configure a workspace, permission preset and credential reference in **Settings → Messaging Channels** and enable the binding. Install the new GitHub tag in the same profile without removing the bundle ID or clearing its bindings.
 
 Idle messages enter native DSH follow-up turns; refinements steer the next step only while this channel owns the active turn. Host-originated turns keep their approval and reply ownership. There is no fixed progress-text receipt. Admission waits for inbox durability. Native `claimed` events correlate input IDs with turns; results are delivered after `turn/end` and an explicit flush. `/cancel` and `/stop` cancel current and queued work for this binding. `/status` reports its session; `/help` lists commands.
 
