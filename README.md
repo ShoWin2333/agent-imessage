@@ -10,7 +10,7 @@ DSH 负责 Agent、模型、工具、权限、执行队列、取消和会话日�
 
 ## 安装
 
-本版为 **`1.1.4`**。`1.1.4` 修复公开的 `foldRequestHeader` 被移除后插件在 DSH `0.3.0-rc.1` 上完全无法加载的问题：该函数在 `0.2.3-alpha.3` 迁入 `@deepseek-ai/dsh-session-store`，并在 `0.3.0` 系列被删除，旧的具名导入会让 `lib/types/plugin/native.js` 在链接阶段失败，两个行都不再启动。本版改为直接读取最后一条 `request/header` 事件的 `header.config`——两代宿主的该事件载荷相同，因此源码同时通过 `0.2.3-alpha.2` 与 `0.3.0-rc.1` 的类型检查；`engines.dsh` 放宽到 `0.2.3-alpha.2 || 0.3.0-rc.1`，插件行为、配置、存储域和行 ID 不变。`1.1.3` 仍是 DSH `0.2.3` 系列的构建。
+本版为 **`1.1.5`**，修复 DSH 0.3.0 上消息渠道设置页无法读取模型列表的问题。`1.1.4` 修复公开的 `foldRequestHeader` 被移除后插件在 DSH `0.3.0-rc.1` 上完全无法加载的问题：该函数在 `0.2.3-alpha.3` 迁入 `@deepseek-ai/dsh-session-store`，并在 `0.3.0` 系列被删除，旧的具名导入会让 `lib/types/plugin/native.js` 在链接阶段失败，两个行都不再启动。本版改为直接读取最后一条 `request/header` 事件的 `header.config`——两代宿主的该事件载荷相同，因此源码同时通过 `0.2.3-alpha.2` 与 `0.3.0-rc.1` 的类型检查；`engines.dsh` 放宽到 `0.2.3-alpha.2 || 0.3.0-rc.1`，插件行为、配置、存储域和行 ID 不变。`1.1.3` 仍是 DSH `0.2.3` 系列的构建。
 
 本版支持 DSH `0.2.3-alpha.2 || 0.3.0-rc.1`；其他宿主版本需单独验证。iMessage 通道额外要求 macOS 与本机 Messages；Telegram、微信 iLink、QQ Bot 跨平台。
 
@@ -20,7 +20,7 @@ DSH 负责 Agent、模型、工具、权限、执行队列、取消和会话日�
 
 从 1.1.4 起只通过 GitHub 提供新版。旧 npm 版本保留，不再更新。安装预构建的版本标签，不要装源码主分支。
 
-- **直接安装（CLI）**：`dsh plugin --profile desktop add --ignore-scripts "git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.4"`。发布版已编译，安装不需要执行构建脚本。若市场安装被依赖的脚本审核拦住，用此命令。
+- **直接安装（CLI）**：`dsh plugin --profile desktop add --ignore-scripts "git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.5"`。发布版已编译，安装不需要执行构建脚本。若市场安装被依赖的脚本审核拦住，用此命令。
 - **市场安装**：先启用 `@deepseek-ai/dsh-experimental-plugin-market-bundle`，在 插件 → 发现 → 添加索引源 填入下方地址，再从卡片安装。
 - **本地开发**：`pnpm install && npm run build`，在 profile 的 `dependencies` 中以 `link:` 指向本仓库。
 
