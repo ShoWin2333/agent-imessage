@@ -126,6 +126,33 @@ it('empty plugin composition is inert; no credential reads or network connection
   expect(tools.register).toHaveBeenCalledTimes(1); expect(tools.register.mock.calls[0]![0].name).toBe('channel_status')
   await stop(); expect(close).toHaveBeenCalled()
 })
+it.each([true, false])('cold resume picks the last logged model, or the host default without a header (hasHeader: %s)', async hasHeader => {
+  const id = 'channels-binding-123e4567-e89b-42d3-a456-426614174000'
+  const fallback = { provider: 'fallback', model: 'default' }
+  const recent = { provider: 'recent', model: 'selected', reasoningEffort: 'high' }
+  const records = hasHeader ? [
+    event('request/header', { header: { config: { provider: 'past', model: 'previous' } } }),
+    event('request/header', { header: { config: recent } }),
+    event('turn/end', { turn: 1, reason: { kind: 'completed' } }),
+  ] : [event('turn/start', { turn: 1 })]
+  const read = vi.fn(async () => ({ events: records }))
+  const close = vi.fn(async () => {})
+  const stopBeforeBinding = new Error('stop before connecting a transport')
+  const resume = vi.fn(async () => { throw stopBeforeBinding })
+  const ctx = {
+    agents: { get: vi.fn(() => undefined), resume },
+    agentDefaultModel: { currentSelection: () => fallback },
+    agentPresets: { defaultId: 'default' },
+    sessionPersistence: { stat: vi.fn(async () => ({ header: { cwd: '/tmp' } })), open: vi.fn(async () => ({ read, close })) },
+    permissionPresets: { resolve: vi.fn() },
+  } as unknown as Context
+  const host = new DshNativeHost(ctx, '/tmp', 'workspace-write', 'binding')
+  await expect(host.open(id)).rejects.toBe(stopBeforeBinding)
+  expect(read).toHaveBeenCalledOnce()
+  expect(close).toHaveBeenCalledOnce()
+  expect(resume).toHaveBeenCalledOnce()
+  expect(resume).toHaveBeenCalledWith(expect.objectContaining({ resumeSessionId: id, agentOptions: hasHeader ? recent : fallback }))
+})
 it('native ownership rejects another consumer and cross-workspace sessions', async () => {
   const ctx = { agents: { get: vi.fn(() => ({ id: 'occupied' })) } } as unknown as Context
   const host = new DshNativeHost(ctx, '/tmp', 'workspace-write', 'binding')
