@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Messaging Channels",
+    "description": "Connect iMessage, Telegram, Weixin and QQ Bot conversations to Harness sessions, reusing the Host's models, tools and permission presets."
+  }
+}
