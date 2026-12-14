@@ -47,7 +47,8 @@ export interface ClientContext {
   locale?:ClientLocale
   remote:{
     $mount(contribution:unknown):Promise<()=>Promise<void>|void>
-    session:{modelCatalog():Promise<Result<Catalog>>}
+    session:{modelCatalog?():Promise<Result<Catalog>>}
+    models?:{catalog():Promise<Result<Catalog>>}
     channelProjects?:{status():Promise<Result<ProjectStatus>>}
     qqBotSetup?:{start(reference:string):Promise<Result<QQSetupState>>;status(id:string):Promise<Result<QQSetupState>>;cancel(id:string):Promise<Result<void>>;runtime?():Promise<Result<{version:string;startedAt:string}>>;credentialStatus?(reference:string):Promise<Result<{configured:boolean;writable:boolean;source?:string}>>;saveCredential?(reference:string,value:string):Promise<Result<void>>}
     permissionPresets?:PermissionApi

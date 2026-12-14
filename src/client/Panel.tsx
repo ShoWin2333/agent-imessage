@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react'
-import type {AgentGroup,Binding,Catalog,ClientContext,ConfigForm,FormSnapshot,PermissionCatalog,RuntimeStatus,StatusFrame} from './contracts.js'
+import type {AgentGroup,Binding,Catalog,ClientContext,ConfigForm,FormSnapshot,PermissionCatalog,Result,RuntimeStatus,StatusFrame} from './contracts.js'
 import {bindingIssues,isChannelKind,type BindingIssue,type RuleBinding} from '../shared/rules.js'
 import {agentGroupIssue,MAX_AGENTS,resolveAgentGroups} from '../shared/agents.js'
 import {isPhase} from '../shared/phases.js'
@@ -93,7 +93,36 @@ function ChannelEditor({ctx,form,t,presets}:{ctx:ClientContext;form:ConfigForm;t
  // the Agent default must not override the selected channel’s actual ownership.
  const project=current?projects.find(p=>p.bindingIds.includes(id)):undefined
  const statusMessage=(code:string)=>{const text=t(`status.${code}`);return text===`status.${code}`?code:text}
- useEffect(()=>{let live=true;void ctx.remote.session.modelCatalog().then(result=>{if(!live)return;if(result.ok)setCatalog(result.value);else setModelsError(t('error.models'))},()=>{if(live)setModelsError(t('error.modelsUnavailable'))});return()=>{live=false}},[ctx,t])
+ useEffect(()=>{
+  let live=true
+  let claim:ReturnType<ClientContext['inject']>|undefined
+  const unavailable=()=>{if(live)setModelsError(t('error.modelsUnavailable'))}
+  const read=async (load:()=>Promise<Result<Catalog>>)=>{
+    try{
+      const result=await load()
+      if(!live)return
+      if(result.ok){setCatalog(result.value);setModelsError('')}
+      else setModelsError(t('error.models'))
+    }catch{unavailable()}
+  }
+  try{
+    const session=ctx.remote.session
+    if(typeof session.modelCatalog==='function'){
+      const catalog=session.modelCatalog.bind(session)
+      void read(catalog)
+    }else{
+      // 0.3 exposes the same host-owned catalog under the guarded models namespace.
+      unavailable()
+      claim=ctx.inject(['remote.models'],scoped=>{
+        const models=scoped.remote.models
+        if(models)void read(()=>models.catalog())
+        return ()=>{}
+      })
+      void Promise.resolve(claim).catch(unavailable)
+    }
+  }catch{unavailable()}
+  return()=>{live=false;if(claim)void claim.dispose().catch(()=>{})}
+ },[ctx,t])
  // The current Host publishes lifecycle transitions through the native stream.
  useEffect(()=>{
   let live=true;const controller=new AbortController()

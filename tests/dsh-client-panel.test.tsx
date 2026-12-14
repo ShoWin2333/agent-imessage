@@ -89,6 +89,24 @@ describe('native channel settings panel',()=>{
     expect(f.mutate.mock.calls[0]![0][0]!.value[0]!.model).toEqual({provider:'host',model:'configured',reasoningEffort:'high'})
     expect(Object.keys(f.ctx.remote.session)).toEqual(['modelCatalog'])
   })
+  it('opens on DSH 0.3 and uses the models namespace when the session RPC is absent',async()=>{
+    const f=fixture()
+    delete f.ctx.remote.session.modelCatalog
+    f.ctx.remote.models={catalog:f.models}
+    const claim=vi.spyOn(f.ctx,'inject')
+    f.show()
+    await screen.findByRole('option',{name:'已配置模型'})
+    expect(claim).toHaveBeenCalledWith(['remote.models'],expect.any(Function))
+    expect(f.models).toHaveBeenCalledOnce()
+    expect(f.mutate).not.toHaveBeenCalled()
+  })
+  it('still opens the channel editor when neither model catalog is available',()=>{
+    const f=fixture()
+    delete f.ctx.remote.session.modelCatalog
+    f.show()
+    expect(screen.getByLabelText('项目目录')).toBeTruthy()
+    expect(f.mutate).not.toHaveBeenCalled()
+  })
   it('summary is inert and unknown phases never claim a connection',()=>{
     const f=fixture();render(<ChannelPanel ctx={f.ctx} channelForm={f.form} view="summary"/>)
     expect(f.models).not.toHaveBeenCalled();expect(f.status).not.toHaveBeenCalled()
