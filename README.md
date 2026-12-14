@@ -20,7 +20,7 @@ DSH 负责 Agent、模型、工具、权限、执行队列、取消和会话日�
 
 从 1.1.4 起只通过 GitHub 提供新版。旧 npm 版本保留，不再更新。安装预构建的版本标签，不要装源码主分支。
 
-- **直接安装**：DSH → 插件 → 安装，输入 `git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.4`。
+- **直接安装（CLI）**：`dsh plugin --profile desktop add --ignore-scripts "git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.4"`。发布版已编译，安装不需要执行构建脚本。若市场安装被依赖的脚本审核拦住，用此命令。
 - **市场安装**：先启用 `@deepseek-ai/dsh-experimental-plugin-market-bundle`，在 插件 → 发现 → 添加索引源 填入下方地址，再从卡片安装。
 - **本地开发**：`pnpm install && npm run build`，在 profile 的 `dependencies` 中以 `link:` 指向本仓库。
 

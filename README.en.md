@@ -22,7 +22,7 @@ This package replaces `@showin2333/dsh-channels`. Keep existing row IDs, channel
 
 Starting with 1.1.4, new builds are distributed through GitHub only. Existing npm versions remain available but will not be updated. Install the prebuilt version tag, not the source branch.
 
-- **Direct install**: DSH → Plugins → Install, then enter `git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.4`.
+- **Direct install (CLI)**: `dsh plugin --profile desktop add --ignore-scripts "git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.4"`. The release is prebuilt and does not need install-time build scripts. If the market installer stops at a dependency build approval, use this command.
 - **Market install**: enable `@deepseek-ai/dsh-experimental-plugin-market-bundle`, then Plugins → Discover → Add index source with the URL below.
 - **Local development**: `pnpm install && npm run build`, then point the profile dependency at this checkout with `link:`.
 
