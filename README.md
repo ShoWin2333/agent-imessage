@@ -2,7 +2,7 @@
 
 **默认分支 `main` 现为 DSH 渠道插件产品线。旧独立 macOS App 已归档至 `archive/standalone-macos-main-20261104`，历史完整保留。**
 
-将 iMessage、Telegram、微信 iLink 和 QQ Bot 消息送入 **DeepSeek Harness（DSH）** 的原生会话，并回传执行结果。当前支持 DSH `0.2.3-alpha.2 || 0.3.0-rc.1`（Cordis `4.2.0-alpha.1` 或 `4.2.0`），开发依赖对齐 `0.2.3-alpha.2`。
+将 iMessage、Telegram、微信 iLink 和 QQ Bot 消息送入 **DeepSeek Harness（DSH）** 的原生会话，并回传执行结果。当前支持 DSH `0.2.3-alpha.2 || >=0.3.0-rc.1 <0.4.0-0`（Cordis `4.2.0-alpha.1` 或 `4.2.0`），开发依赖对齐 `0.2.3-alpha.2`。
 
 DSH 负责 Agent、模型、工具、权限、执行队列、取消和会话日志；本插件负责消息渠道、固定身份绑定、去重和回复投递。宿主与浏览器端均为原生 Cordis 插件，没有独立平台、服务安装器或执行后端。
 
@@ -10,9 +10,9 @@ DSH 负责 Agent、模型、工具、权限、执行队列、取消和会话日�
 
 ## 安装
 
-本版为 **`1.1.5`**，修复 DSH 0.3.0 上消息渠道设置页无法读取模型列表的问题。`1.1.4` 修复公开的 `foldRequestHeader` 被移除后插件在 DSH `0.3.0-rc.1` 上完全无法加载的问题：该函数在 `0.2.3-alpha.3` 迁入 `@deepseek-ai/dsh-session-store`，并在 `0.3.0` 系列被删除，旧的具名导入会让 `lib/types/plugin/native.js` 在链接阶段失败，两个行都不再启动。本版改为直接读取最后一条 `request/header` 事件的 `header.config`——两代宿主的该事件载荷相同，因此源码同时通过 `0.2.3-alpha.2` 与 `0.3.0-rc.1` 的类型检查；`engines.dsh` 放宽到 `0.2.3-alpha.2 || 0.3.0-rc.1`，插件行为、配置、存储域和行 ID 不变。`1.1.3` 仍是 DSH `0.2.3` 系列的构建。
+本版为 **`1.1.6`**，修复 DSH 0.3 系列小版本升级后被精确版本限制挡住的问题。`1.1.5` 修复 DSH 0.3.0 上消息渠道设置页无法读取模型列表的问题。`1.1.4` 修复公开的 `foldRequestHeader` 被移除后插件在 DSH `0.3.0-rc.1` 上完全无法加载的问题：该函数在 `0.2.3-alpha.3` 迁入 `@deepseek-ai/dsh-session-store`，并在 `0.3.0` 系列被删除，旧的具名导入会让 `lib/types/plugin/native.js` 在链接阶段失败，两个行都不再启动。本版改为直接读取最后一条 `request/header` 事件的 `header.config`——两代宿主的该事件载荷相同，因此源码同时通过 `0.2.3-alpha.2` 与 `0.3.0-rc.1` 的类型检查；`engines.dsh` 放宽到 `0.2.3-alpha.2 || >=0.3.0-rc.1 <0.4.0-0`，插件行为、配置、存储域和行 ID 不变。`1.1.3` 仍是 DSH `0.2.3` 系列的构建。
 
-本版支持 DSH `0.2.3-alpha.2 || 0.3.0-rc.1`；其他宿主版本需单独验证。iMessage 通道额外要求 macOS 与本机 Messages；Telegram、微信 iLink、QQ Bot 跨平台。
+本版支持 DSH `0.2.3-alpha.2 || >=0.3.0-rc.1 <0.4.0-0`；其他宿主版本需单独验证。iMessage 通道额外要求 macOS 与本机 Messages；Telegram、微信 iLink、QQ Bot 跨平台。
 
 插件标识：`@showin2333/dsh-plugin-channels`。安装后以 bundle 形式挂载两条 Cordis 行（`dsh-channels` 与项目分组），浏览器面板由 `dsh.client` 自动发现。
 
@@ -20,7 +20,7 @@ DSH 负责 Agent、模型、工具、权限、执行队列、取消和会话日�
 
 从 1.1.4 起只通过 GitHub 提供新版。旧 npm 版本保留，不再更新。安装预构建的版本标签，不要装源码主分支。
 
-- **直接安装（CLI）**：`dsh plugin --profile desktop add --ignore-scripts "git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.5"`。发布版已编译，安装不需要执行构建脚本。若市场安装被依赖的脚本审核拦住，用此命令。
+- **直接安装（CLI）**：`dsh plugin --profile desktop add --ignore-scripts "git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.6"`。发布版已编译，安装不需要执行构建脚本。若市场安装被依赖的脚本审核拦住，用此命令。
 - **市场安装**：先启用 `@deepseek-ai/dsh-experimental-plugin-market-bundle`，在 插件 → 发现 → 添加索引源 填入下方地址，再从卡片安装。
 - **本地开发**：`pnpm install && npm run build`，在 profile 的 `dependencies` 中以 `link:` 指向本仓库。
 
@@ -129,6 +129,6 @@ pnpm install --frozen-lockfile --ignore-scripts
 npm run check
 ```
 
-检查包括类型检查、合成消息/模拟渠道测试、构建和打包清单检查。开发依赖和主锁文件对齐当前宿主 `0.2.3-alpha.2`，运行时 peer 分别声明两套已验证的宿主依赖，`engines.dsh` 声明 `0.2.3-alpha.2 || 0.3.0-rc.1`，不再保留旧 SDK 兼容分支。`cordis`（`4.2.0-alpha.1`）和 `zod` 也固定在经过验证的版本。没有真实消息或付费模型测试脚本。
+检查包括类型检查、合成消息/模拟渠道测试、构建和打包清单检查。开发依赖和主锁文件对齐当前宿主 `0.2.3-alpha.2`，运行时 peer 与宿主兼容范围一致，`engines.dsh` 声明 `0.2.3-alpha.2 || >=0.3.0-rc.1 <0.4.0-0`，不再保留旧 SDK 兼容分支。`cordis`（`4.2.0-alpha.1`）和 `zod` 也固定在经过验证的版本。没有真实消息或付费模型测试脚本。
 
 接口依据、恢复语义和已知边界见 [迁移指南](docs/dsh-channel-migration.md)。[English](README.en.md) · [安全边界](SECURITY.md)
