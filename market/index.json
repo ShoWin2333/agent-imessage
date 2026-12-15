@@ -46,9 +46,21 @@
         ]
       },
       "dist-tags": {
-        "latest": "1.1.5"
+        "latest": "1.1.6"
       },
       "versions": [
+        {
+          "version": "1.1.6",
+          "publishTimestamp": 1797298947,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ShoWin2333/agent-imessage",
+            "commit": "758bf765f8c6a34caa8ee8ca6264a1eeefd616e7"
+          },
+          "engines": {
+            "dsh": "0.2.3-alpha.2 || >=0.3.0-rc.1 <0.4.0-0"
+          }
+        },
         {
           "version": "1.1.5",
           "publishTimestamp": 1797223649,
@@ -100,7 +112,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.1-rc.2 <0.3.0"
+            "dsh": ">=0.2.1-rc.2 <0.3.0-0"
           }
         },
         {
@@ -110,7 +122,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.1-rc.2 <0.3.0"
+            "dsh": ">=0.2.1-rc.2 <0.3.0-0"
           }
         }
       ]
