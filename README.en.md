@@ -2,7 +2,7 @@
 
 **The default `main` branch now contains the DSH channel plugin. The old standalone macOS App is preserved in `archive/standalone-macos-main-20261104`.**
 
-A DeepSeek Harness plugin for iMessage, Telegram, Weixin iLink and QQ Bot. This version supports DSH `0.2.3-alpha.2 || 0.3.0-rc.1` (Cordis `4.2.0-alpha.1` or `4.2.0`), with development dependencies matching `0.2.3-alpha.2`.
+A DeepSeek Harness plugin for iMessage, Telegram, Weixin iLink and QQ Bot. This version supports DSH `0.2.3-alpha.2 || >=0.3.0-rc.1 <0.4.0-0` (Cordis `4.2.0-alpha.1` or `4.2.0`), with development dependencies matching `0.2.3-alpha.2`.
 
 DSH owns agents, models, tools, permissions, inboxes, cancellation and durable session logs. This plugin owns verified channel bindings, provider-message deduplication and reply delivery. It exposes the Cordis `name / inject / apply` entry point, with no standalone application, backend bridge, desktop shell, service installer or executable CLI.
 
@@ -12,9 +12,9 @@ One read-only Agent tool, `channel_status`, reports each configured channel's en
 
 ## Install
 
-This version is **`1.1.5`**, which restores the Messaging Channels settings panel on DSH 0.3.0 by reading the new model catalog endpoint. `1.1.4` fixes the plugin not loading at all on DSH `0.3.0-rc.1`: the public `foldRequestHeader` helper moved to `@deepseek-ai/dsh-session-store` in `0.2.3-alpha.3` and was removed from the `0.3.0` line, so the old named import made `lib/types/plugin/native.js` fail at link time and neither row started. This release reads `header.config` from the last `request/header` event instead — the event payload is identical in both hosts, so the source type-checks against `0.2.3-alpha.2` and `0.3.0-rc.1` alike — and sets `engines.dsh` to `0.2.3-alpha.2 || 0.3.0-rc.1`. Plugin behavior, configuration, storage domains and row IDs are unchanged. `1.1.3` remains the build for the DSH `0.2.3` series.
+Version **`1.1.6`** allows DSH 0.3 updates without exact-version pinning. `1.1.5` restores the Messaging Channels settings panel on DSH 0.3.0 by reading the new model catalog endpoint. `1.1.4` fixes the plugin not loading at all on DSH `0.3.0-rc.1`: the public `foldRequestHeader` helper moved to `@deepseek-ai/dsh-session-store` in `0.2.3-alpha.3` and was removed from the `0.3.0` line, so the old named import made `lib/types/plugin/native.js` fail at link time and neither row started. This release reads `header.config` from the last `request/header` event instead — the event payload is identical in both hosts, so the source type-checks against `0.2.3-alpha.2` and `0.3.0-rc.1` alike — and sets `engines.dsh` to `0.2.3-alpha.2 || >=0.3.0-rc.1 <0.4.0-0`. Plugin behavior, configuration, storage domains and row IDs are unchanged. `1.1.3` remains the build for the DSH `0.2.3` series.
 
-This version supports DSH `0.2.3-alpha.2 || 0.3.0-rc.1`. Other DSH releases require separate validation. The iMessage channel additionally requires macOS with Messages; Telegram, Weixin iLink and QQ Bot are cross-platform.
+This version supports DSH `0.2.3-alpha.2 || >=0.3.0-rc.1 <0.4.0-0`. Other DSH releases require separate validation. The iMessage channel additionally requires macOS with Messages; Telegram, Weixin iLink and QQ Bot are cross-platform.
 
 The bundle ID is `@showin2333/dsh-plugin-channels`. Installing it mounts two Cordis rows as a bundle (`dsh-channels` and the project grouping); the browser panel is discovered from `dsh.client`.
 
@@ -22,7 +22,7 @@ This package replaces `@showin2333/dsh-channels`. Keep existing row IDs, channel
 
 Starting with 1.1.4, new builds are distributed through GitHub only. Existing npm versions remain available but will not be updated. Install the prebuilt version tag, not the source branch.
 
-- **Direct install (CLI)**: `dsh plugin --profile desktop add --ignore-scripts "git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.5"`. The release is prebuilt and does not need install-time build scripts. If the market installer stops at a dependency build approval, use this command.
+- **Direct install (CLI)**: `dsh plugin --profile desktop add --ignore-scripts "git+https://github.com/ShoWin2333/agent-imessage.git#dsh-channels-v1.1.6"`. The release is prebuilt and does not need install-time build scripts. If the market installer stops at a dependency build approval, use this command.
 - **Market install**: enable `@deepseek-ai/dsh-experimental-plugin-market-bundle`, then Plugins → Discover → Add index source with the URL below.
 - **Local development**: `pnpm install && npm run build`, then point the profile dependency at this checkout with `link:`.
 
